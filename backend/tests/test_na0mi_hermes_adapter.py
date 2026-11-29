@@ -54,7 +54,7 @@ def test_trace_and_hash_binding():
     assert a["input_sha256"]!=b["input_sha256"]
 def test_determinism_with_fixed_timestamp():
     assert run(fixture())==run(fixture())
-@pytest.mark.parametrize("wrong", [None,123,{},[], "123", True])
+@pytest.mark.parametrize("wrong", [None,123,{},[], "12", True])
 def test_no_false_identity_type(wrong):
     f=fixture();f["trace_id"]=wrong
     with pytest.raises(ValueError,match="INVALID_IDENTIFIERS"):run(f)
