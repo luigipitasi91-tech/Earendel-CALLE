@@ -1,0 +1,30 @@
+name: NA0MI two-code-engine synthetic preflight
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  synthetic-two-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout original Earendel
+        uses: actions/checkout@v4
+      - name: Checkout pinned original WOLF branch commit
+        uses: actions/checkout@v4
+        with:
+          repository: luigipitasi91-tech/wolf-braincore-evaluator
+          ref: 630a53b5c7ff283eff47bea8e40f0feed498b0b5
+          path: wolf
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install verification models only
+        run: python -m pip install pydantic==2.11.7
+      - name: Execute two original engines and validate synthetic linkage
+        env:
+          PYTHONPATH: backend
+        run: python backend/scripts/na0mi_two_engine_ci.py
